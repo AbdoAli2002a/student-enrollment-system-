@@ -33,7 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <label>اسم المستخدم <input type="text" name="username" required autofocus></label>
     <label>كلمة المرور <input type="password" name="password" required></label>
     <button class="btn primary full">دخول</button>
-    <p class="muted small">تجريبي: admin / admin123 أو registrar / registrar123</p>
 </form>
 </body>
 </html>

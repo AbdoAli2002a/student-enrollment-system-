@@ -137,7 +137,7 @@ CREATE TABLE notification_log (
   FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Logins: admin / admin123   registrar / registrar123
+-- Default admin/registrar accounts are seeded below; change their passwords immediately after first login.
 INSERT INTO users (username, password_hash, full_name, role) VALUES
 ('admin', '$2y$12$fWQvWu226nMgVap2gvEO/./F0BXoR6/7Dw3NiyMWbYYpOh9h1qT8u', 'System Administrator', 'admin'),
 ('registrar', '$2y$12$Z8RjnVwL.WG1iH1GM5oeoesOST4xAmL253Nnc1NwPRkpVVdnuUg3e', 'Maria Santos', 'registrar');

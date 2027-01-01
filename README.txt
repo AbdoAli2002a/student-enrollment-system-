@@ -14,7 +14,7 @@ Installation (XAMPP)
 4. If your MySQL root account has a password, edit config.php.
 5. Open http://localhost/student-enrollment-system/
 
-Logins:  admin / admin123   and   registrar / registrar123   (change them!)
+Logins: use the admin / registrar accounts created by database.sql and change their passwords immediately after first login.
 
 Without XAMPP:
    mysql -u root < database.sql

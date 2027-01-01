@@ -3,7 +3,7 @@
 Usage: import a fresh database.sql, start the app, then run
     python3 tests/test_app.py http://localhost:8000
 """
-import csv as csvmod, http.cookiejar, io, re, sys, urllib.error, urllib.parse, urllib.request
+import csv as csvmod, os, http.cookiejar, io, re, sys, urllib.error, urllib.parse, urllib.request
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8000').rstrip('/')
 passed = failed = 0
@@ -78,15 +78,15 @@ pages = ['/index.php', '/students.php', '/enrollments.php', '/offerings.php', '/
 check('all pages redirect to login when logged out', all(anon.get(p)[2].endswith('/login.php') for p in pages))
 s, html, url = anon.post('/login.php', {'username': 'admin', 'password': 'wrong'})
 check('wrong password is rejected', 'Invalid username or password' in html)
-s, html, url = anon.req('/login.php', urllib.parse.urlencode({'username': 'admin', 'password': 'admin123'}).encode())
+s, html, url = anon.req('/login.php', urllib.parse.urlencode({'username': 'admin', 'password': os.environ.get('TEST_ADMIN_PASSWORD', '')}).encode())
 check('login form without CSRF token returns 400', s == 400)
 
 admin = Client()
-s, html, url = admin.post('/login.php', {'username': 'admin', 'password': 'admin123'})
+s, html, url = admin.post('/login.php', {'username': 'admin', 'password': os.environ.get('TEST_ADMIN_PASSWORD', '')})
 check('admin can log in', url.endswith('/index.php') and 'Dashboard' in html)
 
 reg = Client()
-s, html, url = reg.post('/login.php', {'username': 'registrar', 'password': 'registrar123'})
+s, html, url = reg.post('/login.php', {'username': 'registrar', 'password': os.environ.get('TEST_REGISTRAR_PASSWORD', '')})
 check('registrar can log in', url.endswith('/index.php') and 'Dashboard' in html)
 s, html, url = reg.get('/settings.php')
 check('registrar is forbidden from Settings', s == 403 and 'Only the administrator' in html)
